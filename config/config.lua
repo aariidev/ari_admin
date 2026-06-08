@@ -1,0 +1,1 @@
+-- Configuración adicional en config/settings.lua (webhooks, duty, audit, TPs, etc.)

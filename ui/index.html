@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Panel admin: sidebar + grid de cards (no estilo ox_lib) -->
+    <div id="admin-panel" class="admin-panel hidden">
+        <div class="panel-backdrop"></div>
+        <div class="panel-shell">
+            <aside class="panel-sidebar">
+                <div class="sidebar-brand">
+                    <div class="sidebar-logo"><i class="fa-solid fa-shield-halved"></i></div>
+                    <span class="sidebar-label">ARI</span>
+                </div>
+                <div class="sidebar-rail">
+                    <div class="sidebar-node active" id="sidebar-node"></div>
+                    <div class="sidebar-line"></div>
+                </div>
+                <div class="sidebar-meta">
+                    <span class="sidebar-tag" id="panel-tag">SYS_PANEL</span>
+                    <span class="sidebar-depth" id="panel-depth">NIVEL 01</span>
+                </div>
+            </aside>
+
+            <div class="panel-main">
+                <header class="panel-header">
+                    <div class="panel-header-left">
+                        <button class="panel-btn panel-btn-back hidden" id="panel-back" title="Atrás">
+                            <i class="fa-solid fa-chevron-left"></i>
+                        </button>
+                        <div>
+                            <nav class="panel-breadcrumbs" id="panel-breadcrumbs"></nav>
+                            <h1 class="panel-title" id="panel-title">ARI ADMIN</h1>
+                        </div>
+                    </div>
+                    <button class="panel-btn panel-btn-close" id="panel-close" title="Cerrar">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </header>
+
+                <div class="panel-search hidden" id="panel-search-wrap">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="panel-search" placeholder="Buscar módulo..." autocomplete="off">
+                </div>
+
+                <div class="panel-grid" id="panel-grid"></div>
+
+                <footer class="panel-footer">
+                    <span class="panel-version">ARI ADMIN // v4.2.4</span>
+                    <span class="panel-hint">ESC · cerrar modal o panel</span>
+                </footer>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal formulario -->
+    <div id="input-modal" class="cyber-modal hidden">
+        <div class="modal-backdrop"></div>
+        <div class="modal-frame modal-frame-input">
+            <header class="modal-header">
+                <span class="modal-tag">DATA_INPUT</span>
+                <h2 class="modal-title" id="input-heading">Entrada</h2>
+            </header>
+            <form class="modal-form" id="input-form"></form>
+            <footer class="modal-actions">
+                <button type="button" class="cyber-btn cyber-btn-ghost" id="input-cancel">CANCELAR</button>
+                <button type="submit" class="cyber-btn cyber-btn-primary" id="input-submit" form="input-form">CONFIRMAR</button>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Modal confirmación -->
+    <div id="alert-modal" class="cyber-modal hidden">
+        <div class="modal-backdrop"></div>
+        <div class="modal-frame modal-frame-alert">
+            <div class="alert-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+            <h2 class="modal-title" id="alert-header">Confirmar</h2>
+            <p class="modal-content" id="alert-content"></p>
+            <footer class="modal-actions modal-actions-center">
+                <button type="button" class="cyber-btn cyber-btn-ghost hidden" id="alert-cancel">CANCELAR</button>
+                <button type="button" class="cyber-btn cyber-btn-danger" id="alert-confirm">CONFIRMAR</button>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Toasts -->
+    <div id="toast-stack" class="toast-stack"></div>
+
+    <div id="panel-pulse" class="panel-pulse hidden">
+        <div class="pulse-corner tl"></div>
+        <div class="pulse-corner tr"></div>
+        <div class="pulse-corner bl"></div>
+        <div class="pulse-corner br"></div>
+        <div class="scanline"></div>
+    </div>
+
+    <div id="announcement" class="announcement hidden">
+        <div class="announce-backdrop"></div>
+        <div class="announce-frame">
+            <div class="announce-header">
+                <span class="announce-tag">SYS_BROADCAST</span>
+                <span class="announce-time" id="announce-time"></span>
+            </div>
+            <h2 class="announce-title" id="announce-title">TRANSMISIÓN</h2>
+            <p class="announce-message" id="announce-message"></p>
+            <div class="announce-footer">
+                <span class="announce-author" id="announce-author"></span>
+                <div class="announce-bar"><div class="announce-bar-fill" id="announce-bar"></div></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="warn-overlay" class="warn-overlay hidden">
+        <div class="warn-frame">
+            <div class="warn-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+            <h2 class="warn-title" id="warn-title">ADVERTENCIA DEL STAFF</h2>
+            <p class="warn-count" id="warn-count"></p>
+            <p class="warn-reason" id="warn-reason"></p>
+            <button class="cyber-btn" id="warn-close">ENTENDIDO</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
